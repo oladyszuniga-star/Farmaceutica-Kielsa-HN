@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kielsa Online | Prototipo Académico de Comercio Electrónico - Honduras 2026</title>
+    <meta name="description" content="Prototipo académico ilustrativo de tienda en línea para Farmacias Kielsa en Honduras. Consulta el catálogo digital organizado de bienestar y cuidado personal.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Configuración de Tailwind con la paleta corporativa de Kielsa -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        kielsa: {
+                            blue: '#0033A0',
+                            dark: '#002060',
+                            yellow: '#FFD100',
+                            yellowHover: '#F0C400',
+                            light: '#F4F7FA',
+                            green: '#10B981',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 51, 160, 0.08)',
+                        'card': '0 10px 30px -5px rgba(0, 32, 96, 0.07)',
+                        'float': '0 12px 28px -4px rgba(0, 51, 160, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para animaciones suaves y scrollbars */
+        body {
+            background-color: #F4F7FA;
+            color: #1E293B;
+        }
+        .kielsa-gradient {
+            background: linear-gradient(135deg, #0033A0 0%, #002060 100%);
+        }
+        .card-hover {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -8px rgba(0, 51, 160, 0.14);
+        }
+        /* Animación de entrada para mensajes del chatbot y notificaciones */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideUpFade 0.3s ease-out forwards;
+        }
+        /* Ocultar scrollbar horizontal en filtros móviles manteniendo funcionalidad */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-kielsa-yellow selection:text-kielsa-dark">
+
+    <!-- =====================================================================
+         1. CINTILLO SUPERIOR FIJO (AVISO ACADÉMICO OBLIGATORIO) & HEADER STICKY
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 w-full shadow-sm">
+        <!-- Top Bar Académico -->
+        <div class="bg-kielsa-yellow text-kielsa-dark px-4 py-2 text-xs sm:text-sm font-semibold text-center border-b border-yellow-400">
+            <div class="max-w-7xl mx-auto flex items-center justify-center gap-2">
+                <i data-lucide="graduation-cap" class="w-4 h-4 shrink-0 text-kielsa-blue"></i>
+                <span>Prototipo académico ilustrativo - No representa una plataforma oficial ni procesa pagos reales</span>
+            </div>
+        </div>
+
+                <!-- Logo Kielsa Online con URL del prompt y respaldo vectorial -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="relative w-10 h-10 sm:w-12 sm:h-12 shrink-0 transition-transform duration-300 group-hover:scale-105 rounded-full overflow-hidden bg-kielsa-blue flex items-center justify-center border-2 border-kielsa-yellow">
+                        <img 
+                            src="https://lh3.googleusercontent.com/d/1OU2JwloH8aFn0uN1-kpUrmVGUW6hK3Su" 
+                            alt="Logo Kielsa Online" 
+                            data-source="url-logo-prompt"
+                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                            class="w-full h-full object-cover"
+                        >
+                        <!-- Respaldo SVG fiel al isotipo de Kielsa si la URL externa no carga -->
+                        <svg viewBox="0 0 100 100" class="hidden w-full h-full drop-shadow-sm" aria-label="Logo Kielsa Online Respaldo">
+                            <defs>
+                                <radialGradient id="kielsaSphere" cx="35%" cy="30%" r="70%">
+                                    <stop offset="0%" stop-color="#1E56D9"/>
+                                    <stop offset="65%" stop-color="#0033A0"/>
+                                    <stop offset="100%" stop-color="#001D66"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="50" cy="50" r="46" fill="url(#kielsaSphere)" stroke="#FFD100" stroke-width="3"/>
+                            <ellipse cx="42" cy="24" rx="22" ry="10" fill="rgba(255,255,255,0.16)" transform="rotate(-15 42 24)"/>
+                            <g transform="rotate(-6 50 50)">
+                                <rect x="40" y="20" width="20" height="60" rx="4" fill="#FFD100"/>
+                                <rect x="20" y="40" width="60" height="20" rx="4" fill="#FFD100"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-kielsa-blue leading-none">Kielsa</span>
+                            <span class="font-display font-bold text-lg sm:text-xl text-kielsa-dark bg-kielsa-yellow px-2 py-0.5 rounded-md leading-none">Online</span>
+                        </div>
+                        <span class="text-[11px] text-slate-500 font-medium mt-0.5 hidden sm:block">Simulación E-Commerce • Honduras</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces de Navegación Desktop -->
+                <div class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                    <a href="#inicio" class="hover:text-kielsa-blue transition-colors py-2">Inicio</a>
+                    <a href="#catalogo" class="hover:text-kielsa-blue transition-colors py-2">Catálogo</a>
+                    <a href="#como-funciona" class="hover:text-kielsa-blue transition-colors py-2">Cómo Funciona</a>
+                    <a href="#servicios" class="hover:text-kielsa-blue transition-colors py-2">Servicios</a>
+                    <a href="#contacto" class="hover:text-kielsa-blue transition-colors py-2">Contacto</a>
+                </div>
+
+                <!-- Acciones Derecha: Botón Carrito / Selección + Menú Móvil -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="open-cart-btn" onclick="toggleCartDrawer(true)" 
+                        class="relative inline-flex items-center gap-2.5 bg-kielsa-blue hover:bg-kielsa-dark text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-all shadow-soft active:scale-95 cursor-pointer"
+                        aria-label="Abrir lista de selección">
+                        <i data-lucide="shopping-bag" class="w-4 h-4 text-kielsa-yellow"></i>
+                        <span class="hidden sm:inline">Mi Selección</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-extrabold bg-kielsa-yellow text-kielsa-dark rounded-full transition-transform">
+                            0
+                        </span>
+                    </button>
+
+                    <!-- Botón Menú Hamburguesa Móvil -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" 
+                        class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition-colors"
+                        aria-label="Abrir menú de navegación">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menú Desplegable Móvil -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 py-4 space-y-2 shadow-lg">
+                <a href="#inicio" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-kielsa-light hover:text-kielsa-blue">Inicio</a>
+                <a href="#catalogo" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-kielsa-light hover:text-kielsa-blue">Catálogo de Productos</a>
+                <a href="#como-funciona" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-kielsa-light hover:text-kielsa-blue">Cómo Funciona</a>
+                <a href="#servicios" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-kielsa-light hover:text-kielsa-blue">Servicios Complementarios</a>
+                <a href="#contacto" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-kielsa-light hover:text-kielsa-blue">Contacto Académico</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION (SPLIT LAYOUT + PILARES DE EXPERIENCIA UX)
+         ===================================================================== -->
+    <section id="inicio" class="relative overflow-hidden bg-white border-b border-slate-200/80">
+        <!-- Decoración geométrica sutil de fondo -->
+        <div class="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[500px] h-[500px] rounded-full bg-kielsa-blue/5 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-[400px] h-[400px] rounded-full bg-kielsa-yellow/15 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-16 lg:pb-20 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Columna Izquierda: Propuesta de Valor -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-kielsa-blue text-xs sm:text-sm font-bold">
+                        <span class="w-2 h-2 rounded-full bg-kielsa-blue animate-pulse"></span>
+                        <span>Prototipo Académico | Comercio Electrónico 2026</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[44px] text-kielsa-dark tracking-tight leading-[1.15]">
+                        Tu bienestar y cuidado personal, <span class="text-kielsa-blue underline decoration-kielsa-yellow decoration-4 underline-offset-4">más cerca y sin complicaciones</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Consulta nuestro catálogo digital organizado, verifica información clara de productos y gestiona tu selección de forma rápida y conveniente en Honduras.
+                    </p>
+
+                    <!-- Botones CTA Principales -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#catalogo" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-kielsa-blue hover:bg-kielsa-dark text-white font-bold text-base px-7 py-3.5 rounded-xl shadow-soft transition-all hover:-translate-y-0.5">
+                            <i data-lucide="layout-grid" class="w-5 h-5 text-kielsa-yellow"></i>
+                            <span>Explorar Catálogo</span>
+                        </a>
+                        <button onclick="toggleChatbot(true)" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-kielsa-yellow hover:bg-kielsa-yellowHover text-kielsa-dark font-bold text-base px-7 py-3.5 rounded-xl transition-all hover:-translate-y-0.5 shadow-sm cursor-pointer">
+                            <i data-lucide="message-circle-question" class="w-5 h-5 text-kielsa-blue"></i>
+                            <span>Atención Digital</span>
+                        </button>
+                    </div>
+
+                    <!-- Micro-nota de transparencia -->
+                    <p class="text-xs text-slate-500 flex items-center justify-center lg:justify-start gap-1.5 pt-1">
+                        <i data-lucide="info" class="w-3.5 h-3.5 text-kielsa-blue shrink-0"></i>
+                        <span>Recorrido simulado de experiencia de usuario. Precios referenciales sujetos a verificación.</span>
+                    </p>
+                </div>
+
+                <!-- Columna Derecha: Imagen Visual Limpia de Farmacia Moderna -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden shadow-card border-4 border-white bg-slate-100">
+                        <img 
+                            src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=900&q=80" 
+                            alt="Estantería organizada de farmacia y bienestar moderno"
+                            onerror="this.src='https://placehold.co/800x600/0033A0/FFFFFF?text=Kielsa+Online+Bienestar'"
+                            class="w-full h-[300px] sm:h-[360px] object-cover"
+                        >
+                        <!-- Tarjeta flotante de calidad UX -->
+                        <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-xl shadow-lg border border-slate-100 flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-kielsa-blue text-kielsa-yellow flex items-center justify-center shrink-0">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-kielsa-blue">Experiencia Digital UX</p>
+                                <p class="text-sm font-semibold text-slate-800">Menos fricción. Más claridad. Mejor experiencia.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Tarjetas de Pilares UX -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-12 lg:mt-16">
+                <!-- Pilar 1 -->
+                <div class="bg-kielsa-light/80 border border-slate-200/80 p-5 rounded-2xl flex items-start gap-4 card-hover">
+                    <div class="w-11 h-11 rounded-xl bg-blue-100 text-kielsa-blue flex items-center justify-center shrink-0">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-slate-900 text-base">Navegación Intuitiva</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Encuentra productos por categoría o búsqueda instantánea sin pasos innecesarios.</p>
+                    </div>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="bg-kielsa-light/80 border border-slate-200/80 p-5 rounded-2xl flex items-start gap-4 card-hover">
+                    <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-slate-900 text-base">Información Clara</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Presentaciones, disponibilidad simulada y precios referenciales visibles.</p>
+                    </div>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="bg-kielsa-light/80 border border-slate-200/80 p-5 rounded-2xl flex items-start gap-4 card-hover">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <i data-lucide="list-checks" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-slate-900 text-base">Selección Práctica</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Agrupa tus artículos de interés y ajusta cantidades en un solo lugar.</p>
+                    </div>
+                </div>
+
+                <!-- Pilar 4 -->
+                <div class="bg-kielsa-light/80 border border-slate-200/80 p-5 rounded-2xl flex items-start gap-4 card-hover">
+                    <div class="w-11 h-11 rounded-xl bg-blue-100 text-kielsa-blue flex items-center justify-center shrink-0">
+                        <i data-lucide="headphones" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-slate-900 text-base">Atención Accesible</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Asistente virtual integrado y canal de consulta digital demostrativo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. CATÁLOGO INTERACTIVO DE PRODUCTOS
+         ===================================================================== -->
+    <section id="catalogo" class="py-14 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Encabezado del Catálogo -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-kielsa-blue bg-blue-100/80 px-3 py-1 rounded-full">
+                        Catálogo de Demostración
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-kielsa-dark mt-2">
+                        Explora Nuestros Productos
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 mt-1">
+                        Selecciona artículos para consultar detalles o armar tu lista referencial.
+                    </p>
+                </div>
+
+                <div class="text-xs text-slate-500 bg-white px-3.5 py-2 rounded-xl border border-slate-200 inline-flex items-center gap-2 self-start md:self-auto">
+                    <i data-lucide="tag" class="w-4 h-4 text-kielsa-blue"></i>
+                    <span>Todos los precios son <strong>referenciales</strong> (Lempiras HNL)</span>
+                </div>
+            </div>
+
+            <!-- Barra de Controles: Buscador + Ordenamiento -->
+            <div class="bg-white p-4 rounded-2xl shadow-soft border border-slate-200/80 mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                    
+                    <!-- Input Buscador en Tiempo Real -->
+                    <div class="md:col-span-7 lg:col-span-8 relative">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            placeholder="Buscar por nombre o descripción (ej. Vitamina C, Protector solar, Bebé...)" 
+                            class="w-full pl-11 pr-10 py-3 bg-kielsa-light border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-kielsa-blue focus:bg-white transition-all"
+                        >
+                        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1" title="Limpiar búsqueda">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- Selector de Ordenamiento -->
+                    <div class="md:col-span-5 lg:col-span-4 flex items-center gap-2">
+                        <label for="sort-select" class="text-xs font-semibold text-slate-500 whitespace-nowrap">Ordenar por:</label>
+                        <div class="relative w-full">
+                            <select id="sort-select" class="w-full appearance-none bg-kielsa-light border border-slate-200 text-slate-700 text-sm font-medium rounded-xl px-3.5 py-3 pr-9 focus:outline-none focus:ring-2 focus:ring-kielsa-blue cursor-pointer">
+                                <option value="default">Relevancia</option>
+                                <option value="price-asc">Precio: menor a mayor</option>
+                                <option value="price-desc">Precio: mayor a menor</option>
+                                <option value="name-asc">Nombre: A - Z</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filtros por Categoría -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-4 mt-4 border-t border-slate-100" id="category-filters">
+                    <button data-category="Todos" class="category-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-kielsa-blue text-white shadow-sm cursor-pointer">
+                        Todos (8)
+                    </button>
+                    <button data-category="Medicamentos de Venta Libre" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">
+                        Medicamentos de Venta Libre
+                    </button>
+                    <button data-category="Vitaminas y Bienestar" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">
+                        Vitaminas y Bienestar
+                    </button>
+                    <button data-category="Bebés" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">
+                        Bebés
+                    </button>
+                    <button data-category="Cuidado Personal y Belleza" class="category-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">
+                        Cuidado Personal y Belleza
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contador de resultados -->
+            <div class="flex items-center justify-between mb-4 px-1">
+                <p id="results-count" class="text-xs sm:text-sm text-slate-500 font-medium">Mostrando 8 productos</p>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Las tarjetas se renderizan dinámicamente con JavaScript -->
+            </div>
+
+            <!-- Estado Vacío cuando no hay coincidencias -->
+            <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center my-6">
+                <div class="w-16 h-16 bg-blue-50 text-kielsa-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="search-x" class="w-8 h-8"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-slate-900">No encontramos productos con ese criterio</h3>
+                <p class="text-sm text-slate-500 max-w-md mx-auto mt-1">Intenta buscar con otro término o restablece los filtros de categoría.</p>
+                <button onclick="resetFilters()" class="mt-5 inline-flex items-center gap-2 bg-kielsa-blue text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-kielsa-dark transition-colors cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span>Ver todos los productos</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. SECCIÓN "CÓMO FUNCIONA" (RECORRIDO DEL USUARIO EN 4 PASOS)
+         ===================================================================== -->
+    <section id="como-funciona" class="py-14 lg:py-20 bg-white border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-kielsa-blue bg-blue-50 px-3 py-1 rounded-full">
+                    Recorrido Digital Simplificado
+                </span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-kielsa-dark mt-2">
+                    ¿Cómo funciona Kielsa Online?
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600 mt-2">
+                    Un flujo diseñado para reducir el esfuerzo de búsqueda y facilitar la consulta previa de tus productos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 relative">
+                <!-- Paso 1 -->
+                <div class="relative bg-kielsa-light rounded-2xl p-6 border border-slate-200/70 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-kielsa-blue text-white flex items-center justify-center shadow-sm">
+                            <i data-lucide="search" class="w-6 h-6 text-kielsa-yellow"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-3xl text-slate-200 select-none">01</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-kielsa-dark">1. Explora</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Navega por nuestras categorías organizadas o utiliza el buscador en tiempo real para localizar artículos.
+                    </p>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="relative bg-kielsa-light rounded-2xl p-6 border border-slate-200/70 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-kielsa-blue text-white flex items-center justify-center shadow-sm">
+                            <i data-lucide="info" class="w-6 h-6 text-kielsa-yellow"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-3xl text-slate-200 select-none">02</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-kielsa-dark">2. Infórmate</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Abre la ficha de cada producto para revisar su presentación, condición de venta y precio referencial.
+                    </p>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="relative bg-kielsa-light rounded-2xl p-6 border border-slate-200/70 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-kielsa-blue text-white flex items-center justify-center shadow-sm">
+                            <i data-lucide="shopping-bag" class="w-6 h-6 text-kielsa-yellow"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-3xl text-slate-200 select-none">03</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-kielsa-dark">3. Selecciona</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Agrega los productos que deseas a tu selección, ajusta cantidades y visualiza el total estimado.
+                    </p>
+                </div>
+
+                <!-- Paso 4 -->
+                <div class="relative bg-kielsa-light rounded-2xl p-6 border border-slate-200/70 card-hover">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-kielsa-blue text-white flex items-center justify-center shadow-sm">
+                            <i data-lucide="send" class="w-6 h-6 text-kielsa-yellow"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-3xl text-slate-200 select-none">04</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-kielsa-dark">4. Coordina</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Envía el resumen de tu selección por el canal de atención digital (simulado) para verificar disponibilidad.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. SECCIÓN SERVICIOS COMPLEMENTARIOS (ILUSTRATIVO)
+         ===================================================================== -->
+    <section id="servicios" class="py-14 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-kielsa-yellow/60 px-3 py-1 rounded-full">
+                        Módulos Ilustrativos
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-kielsa-dark mt-2">
+                        Servicios Complementarios
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 mt-1">
+                        Representación conceptual de beneficios y modalidades de atención omnicanal.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Tarjeta 1: Club Kielsa Ilustrativo -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-soft card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-kielsa-yellow text-kielsa-dark flex items-center justify-center font-extrabold">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">Ilustrativo</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-kielsa-dark">Programa de Lealtad (Club Kielsa)</h3>
+                        <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                            Módulo demostrativo que ilustra cómo los usuarios frecuentes pueden consultar beneficios, acumulación de puntos y campañas especiales de bienestar.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-kielsa-blue">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Beneficios sujetos a términos del programa</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Retiro en Sucursal o Envío Programado -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-soft card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-kielsa-blue flex items-center justify-center">
+                                <i data-lucide="truck" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">Simulado</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-kielsa-dark">Retiro en Sucursal o Envío Programado</h3>
+                        <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                            Simulación de modalidades de entrega: el cliente puede consultar disponibilidad para recoger en punto de venta cercano o coordinar entrega a domicilio.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-kielsa-blue">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>Cobertura referencial en Honduras</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Orientación al Cliente -->
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-soft card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                <i data-lucide="messages-square" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md">Demostrativo</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-kielsa-dark">Orientación Digital al Cliente</h3>
+                        <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                            Canales integrados de asistencia rápida para resolver dudas sobre navegación, presentaciones disponibles y seguimiento de consultas comerciales.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <button onclick="toggleChatbot(true)" class="text-xs font-bold text-kielsa-blue hover:text-kielsa-dark inline-flex items-center gap-1.5 cursor-pointer">
+                            <span>Probar Asistente de Orientación</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. SECCIÓN CONTACTO E INFORMACIÓN COMPLEMENTARIA (ACADÉMICO)
+         ===================================================================== -->
+    <section id="contacto" class="py-14 lg:py-20 kielsa-gradient text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Columna Datos de Demostración -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-kielsa-yellow text-xs font-bold">
+                        <i data-lucide="info" class="w-3.5 h-3.5"></i>
+                        <span>Información Complementaria de Demostración</span>
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">
+                        Contacto y Alcance del Prototipo
+                    </h2>
+                    <p class="text-blue-100 text-sm sm:text-base leading-relaxed max-w-2xl">
+                        Los siguientes canales y datos se presentan exclusivamente con fines ilustrativos para evaluar el recorrido de interacción digital del usuario.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                        <!-- Ubicación -->
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+                            <div class="w-9 h-9 rounded-xl bg-kielsa-yellow text-kielsa-dark flex items-center justify-center mb-3">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <p class="text-xs text-blue-200 font-medium">Ubicación Referencial</p>
+                            <p class="text-sm font-bold text-white mt-0.5">Honduras</p>
+                            <p class="text-[11px] text-blue-200 mt-1">Simulación Académica</p>
+                        </div>
+
+                        <!-- WhatsApp Demostrativo -->
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+                            <div class="w-9 h-9 rounded-xl bg-kielsa-green text-white flex items-center justify-center mb-3">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <p class="text-xs text-blue-200 font-medium">WhatsApp Demostrativo</p>
+                            <p class="text-sm font-bold text-white mt-0.5">+504 0000-0000</p>
+                            <p class="text-[11px] text-blue-200 mt-1">Canal de prueba URL</p>
+                        </div>
+
+                        <!-- Horario Simulado -->
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4">
+                            <div class="w-9 h-9 rounded-xl bg-white text-kielsa-blue flex items-center justify-center mb-3">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <p class="text-xs text-blue-200 font-medium">Horario de Consulta</p>
+                            <p class="text-sm font-bold text-white mt-0.5">Lunes a Domingo</p>
+                            <p class="text-[11px] text-blue-200 mt-1">Atención Digital (Simulado)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Tarjeta Institucional UTH -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl border-t-4 border-kielsa-yellow">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-11 h-11 rounded-xl bg-blue-50 text-kielsa-blue flex items-center justify-center shrink-0">
+                                <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-kielsa-blue">Contexto Académico</p>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Universidad Tecnológica de Honduras (UTH)</h3>
+                            </div>
+                        </div>
+
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            <strong>Proyecto Final | Comercio Electrónico (2026)</strong><br>
+                            Caso de estudio: <em>Relación entre la calidad percibida de los servicios de comercio electrónico y la experiencia del cliente en Kielsa Farmacéutica S.A. de C.V., Honduras.</em>
+                        </p>
+
+                        <div class="mt-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 space-y-1">
+                            <p class="font-bold flex items-center gap-1.5">
+                                <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                                <span>Aviso de Uso y Privacidad:</span>
+                            </p>
+                            <p>Este prototipo no captura datos personales, financieros ni clínicos, no emite recomendaciones médicas y no constituye un canal transaccional oficial de Farmacias Kielsa.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER INSTITUCIONAL ACADÉMICO
+         ===================================================================== -->
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-kielsa-yellow inline-block"></span>
+                <span class="font-semibold text-white">Kielsa Online</span>
+                <span>•</span>
+                <span>Prototipo Académico de Simulación UX/UI (2026)</span>
+            </div>
+            <p class="text-center sm:text-right">
+                Uso estrictamente educativo • No procesa compras ni pagos reales.
+            </p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         4. MODAL DE VISTA DETALLADA DE PRODUCTO
+         ===================================================================== -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 animate-slide-up max-h-[90vh] flex flex-col">
+            
+            <!-- Header Modal -->
+            <div class="px-6 py-4 bg-kielsa-light border-b border-slate-200 flex items-center justify-between">
+                <span id="modal-product-category" class="text-xs font-bold uppercase tracking-wider text-kielsa-blue bg-blue-100 px-3 py-1 rounded-full">
+                    Categoría
+                </span>
+                <button onclick="closeProductModal()" class="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-200/70 transition-colors cursor-pointer" aria-label="Cerrar detalle">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Contenido Scrolleable Modal -->
+            <div class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <!-- Imagen Ampliada -->
+                <div class="md:col-span-5 bg-slate-100 rounded-2xl overflow-hidden border border-slate-200 aspect-square relative">
+                    <img id="modal-product-img" src="" alt="" class="w-full h-full object-cover">
+                    <span class="absolute top-3 left-3 bg-emerald-500 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-sm">
+                        Disponible (Simulado)
+                    </span>
+                </div>
+
+                <!-- Información Detallada -->
+                <div class="md:col-span-7 space-y-4">
+                    <div>
+                        <h3 id="modal-product-title" class="font-display font-extrabold text-xl sm:text-2xl text-kielsa-dark leading-snug">
+                            Nombre del Producto
+                        </h3>
+                        <div class="mt-2 flex items-baseline gap-2">
+                            <span id="modal-product-price" class="font-display font-extrabold text-2xl text-kielsa-blue">
+                                L. 0
+                            </span>
+                            <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                                Precio referencial
+                            </span>
+                        </div>
+                    </div>
+
+                    <p id="modal-product-desc" class="text-sm text-slate-600 leading-relaxed">
+                        Descripción general del producto.
+                    </p>
+
+                    <!-- Ficha Técnica Simulada -->
+                    <div class="bg-kielsa-light rounded-2xl p-4 border border-slate-200/80 space-y-2.5 text-xs">
+                        <div class="flex justify-between py-1 border-b border-slate-200/70">
+                            <span class="text-slate-500 font-medium">Presentación:</span>
+                            <span id="modal-product-presentation" class="font-bold text-slate-800">N/D</span>
+                        </div>
+                        <div class="flex justify-between py-1 border-b border-slate-200/70">
+                            <span class="text-slate-500 font-medium">Condición de venta:</span>
+                            <span class="font-bold text-emerald-700">Venta Libre / Sin receta</span>
+                        </div>
+                        <div class="flex items-start gap-2 pt-1 text-slate-500">
+                            <i data-lucide="info" class="w-4 h-4 text-kielsa-blue shrink-0 mt-0.5"></i>
+                            <span>Información ilustrativa de catálogo. Consulte etiqueta del fabricante antes de usar.</span>
+                        </div>
+                    </div>
+
+                    <!-- Selector de Cantidad -->
+                    <div class="flex items-center gap-4 pt-1">
+                        <span class="text-sm font-semibold text-slate-700">Cantidad:</span>
+                        <div class="inline-flex items-center border border-slate-300 rounded-xl bg-white">
+                            <button onclick="updateModalQty(-1)" class="px-3.5 py-2 text-slate-600 hover:bg-slate-100 rounded-l-xl font-bold cursor-pointer">-</button>
+                            <span id="modal-qty-value" class="px-4 py-2 text-sm font-bold text-slate-900 min-w-[40px] text-center">1</span>
+                            <button onclick="updateModalQty(1)" class="px-3.5 py-2 text-slate-600 hover:bg-slate-100 rounded-r-xl font-bold cursor-pointer">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción Modal -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button id="modal-add-btn" class="flex-1 inline-flex items-center justify-center gap-2 bg-kielsa-blue hover:bg-kielsa-dark text-white font-bold text-sm px-5 py-3 rounded-xl transition-all shadow-soft cursor-pointer">
+                            <i data-lucide="plus-circle" class="w-4 h-4 text-kielsa-yellow"></i>
+                            <span>Agregar a Selección</span>
+                        </button>
+                        <a id="modal-wa-btn" href="#" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-3 rounded-xl transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Consultar</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         8. DRAWER LATERAL DE SELECCIÓN / CARRITO (CON PERSISTENCIA LOCALSTORAGE)
+         ===================================================================== -->
+    <div id="cart-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col" aria-label="Lista de selección de productos">
+        
+        <!-- Header del Drawer -->
+        <div class="px-6 py-5 bg-kielsa-blue text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-kielsa-yellow text-kielsa-dark flex items-center justify-center">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 class="font-display font-bold text-lg leading-tight">Mi Selección</h2>
+                    <p class="text-xs text-blue-200">Lista de consulta referencial</p>
+                </div>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="p-2 rounded-xl text-blue-100 hover:text-white hover:bg-white/10 transition-colors cursor-pointer" aria-label="Cerrar panel de selección">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Aviso Académico Obligatorio dentro del Carrito -->
+        <div class="bg-amber-50 border-b border-amber-200 px-5 py-2.5 text-xs text-amber-900 flex items-center gap-2">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600 shrink-0"></i>
+            <span><strong>Esta selección es ilustrativa.</strong> No se procesarán pagos en línea.</span>
+        </div>
+
+        <!-- Lista de Productos Seleccionados -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Se renderiza dinámicamente -->
+        </div>
+
+        <!-- Footer del Drawer con Totales y Botón WhatsApp Simulado -->
+        <div id="cart-footer" class="border-t border-slate-200 bg-kielsa-light p-5 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-500">
+                    <span>Subtotal referencial:</span>
+                    <span id="cart-subtotal" class="font-semibold text-slate-700">L. 0</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-kielsa-dark pt-1 border-t border-slate-200/80">
+                    <span>Total Referencial:</span>
+                    <span id="cart-total" class="text-kielsa-blue">L. 0</span>
+                </div>
+            </div>
+
+            <div class="space-y-2.5">
+                <a id="checkout-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-3.5 rounded-xl shadow-md transition-all">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Enviar Selección por WhatsApp (Simulado)</span>
+                </a>
+                
+                <button onclick="clearCart()" class="w-full text-xs font-semibold text-slate-500 hover:text-red-600 py-1.5 transition-colors cursor-pointer">
+                    Vaciar toda la selección
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- =====================================================================
+         9. CHATBOT FLOTANTE INTELIGENTE DE ORIENTACIÓN (ESTILO KIELSA)
+         ===================================================================== -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end">
+        
+        <!-- Ventana de Chat -->
+        <div id="chatbot-window" class="hidden mb-3 w-[340px] sm:w-[380px] bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-slide-up flex-col max-h-[520px]">
+            
+            <!-- Header del Chatbot -->
+            <div class="kielsa-gradient p-4 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-10 h-10 rounded-full bg-kielsa-yellow text-kielsa-dark flex items-center justify-center font-extrabold shadow-sm">
+                            <i data-lucide="bot" class="w-5 h-5"></i>
+                        </div>
+                        <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-kielsa-dark"></span>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-sm">Asistente Kielsa Online</h3>
+                        <p class="text-[11px] text-blue-200">Orientación Digital • Prototipo IA</p>
+                    </div>
+                </div>
+                <button onclick="toggleChatbot(false)" class="p-1.5 rounded-xl text-blue-100 hover:text-white hover:bg-white/10 transition-colors cursor-pointer" aria-label="Cerrar asistente">
+                    <i data-lucide="chevron-down" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Historial de Mensajes -->
+            <div id="chat-messages" class="p-4 overflow-y-auto space-y-3 bg-kielsa-light/70 flex-1 max-h-[260px] text-xs sm:text-sm">
+                <!-- Mensaje inicial de bienvenida -->
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-kielsa-blue text-kielsa-yellow flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200/80 rounded-2xl rounded-tl-none p-3 text-slate-700 shadow-xs leading-relaxed">
+                        ¡Hola! 👋 Soy el asistente virtual de orientación de <strong>Kielsa Online</strong>. Selecciona una pregunta frecuente para ayudarte con tu recorrido en este prototipo académico:
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preguntas Frecuentes Clicables -->
+            <div class="p-3 bg-white border-t border-slate-200">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 px-1">Preguntas frecuentes:</p>
+                <div class="flex flex-col gap-1.5 max-h-[145px] overflow-y-auto pr-1" id="faq-buttons-container">
+                    <!-- Botones generados por JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Botón Flotante Disparador -->
+        <button id="chatbot-trigger" onclick="toggleChatbot()" 
+            class="group flex items-center gap-2.5 bg-kielsa-blue hover:bg-kielsa-dark text-white font-bold px-4 py-3.5 rounded-full shadow-float transition-all hover:scale-105 active:scale-95 border-2 border-kielsa-yellow cursor-pointer"
+            aria-label="Abrir asistente virtual">
+            <div class="w-7 h-7 rounded-full bg-kielsa-yellow text-kielsa-dark flex items-center justify-center">
+                <i data-lucide="message-circle-question" class="w-4 h-4"></i>
+            </div>
+            <span class="text-xs sm:text-sm pr-1">Asistente UX</span>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         TOAST NOTIFICATION (CONFIRMACIÓN VISUAL NO INTRUSIVA)
+         ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         LÓGICA JAVASCRIPT INTERACTIVA
+         ===================================================================== -->
+    <script>
+        // 1. BASE DE DATOS EXCLUSIVA DE LOS 8 PRODUCTOS DE DEMOSTRACIÓN
+        // Incluye las URLs solicitadas del prompt en los primeros productos con fallback limpio de farmacia/bienestar
+        const PROMPT_REFERENCE_URLS = {
+            logo: "https://lh3.googleusercontent.com/d/1OU2JwloH8aFn0uN1-kpUrmVGUW6hK3Su",
+            link1: "https://lh3.googleusercontent.com/d/1XkR1nL6XuNR5Td_DU7ZneN-JvI93jK0J",
+            link2: "https://lh3.googleusercontent.com/d/1BYqrkcqu7CQIS_YvGj7s5ACAwt9-gEXi",
+            link3: "https://lh3.googleusercontent.com/d/1qUhQHebdLChkeXJVXQzVDC2JwKeWvGHR",
+            link4: "https://lh3.googleusercontent.com/d/18jYBrQbOqv1XBZUMag28ZbTcQxT6PLJO"
+        };
+
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Analgésico y Antipirético Tabletas (Venta Libre)",
+                category: "Medicamentos de Venta Libre",
+                price: 120,
+                presentation: "Caja con 20 tabletas",
+                description: "Presentación en caja de tabletas de venta libre para consulta general. Información sujeta a etiqueta del producto y disponibilidad referencial en sucursal.",
+                image: PROMPT_REFERENCE_URLS.link1,
+                fallbackImage: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=700&q=80",
+                sourceBadge: "Ref. Enlace 1"
+            },
+            {
+                id: 2,
+                name: "Jarabe Refrescante para la Garganta (Venta Libre)",
+                category: "Medicamentos de Venta Libre",
+                price: 185,
+                presentation: "Frasco de 120 ml con dosificador",
+                description: "Solución líquida en frasco con vaso dosificador incluido. Producto de venta libre con especificaciones generales visibles en el empaque.",
+                image: PROMPT_REFERENCE_URLS.link2,
+                fallbackImage: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=700&q=80",
+                sourceBadge: "Ref. Enlace 2"
+            },
+            {
+                id: 3,
+                name: "Complejo Multivitamínico Diario + Zinc",
+                category: "Vitaminas y Bienestar",
+                price: 450,
+                presentation: "Frasco con 60 cápsulas",
+                description: "Suplemento nutricional diario formulado con vitaminas esenciales y minerales para complementar la alimentación cotidiana.",
+                image: PROMPT_REFERENCE_URLS.link3,
+                fallbackImage: "https://images.unsplash.com/photo-1550572017-edd951aa8f72?auto=format&fit=crop&w=700&q=80",
+                sourceBadge: "Ref. Enlace 3"
+            },
+            {
+                id: 4,
+                name: "Vitamina C 1000 mg Efervescente",
+                category: "Vitaminas y Bienestar",
+                price: 290,
+                presentation: "Tubo con 10 tabletas efervescentes",
+                description: "Tabletas efervescentes sabor cítrico de rápida disolución en agua para consumo práctico diario.",
+                image: PROMPT_REFERENCE_URLS.link4,
+                fallbackImage: "https://images.unsplash.com/photo-1577401239170-897942555fb3?auto=format&fit=crop&w=700&q=80",
+                sourceBadge: "Ref. Enlace 4"
+            },
+            {
+                id: 5,
+                name: "Toallitas Húmedas Hipoalergénicas para Bebé (80 unid.)",
+                category: "Bebés",
+                price: 95,
+                presentation: "Paquete resellable con 80 unidades",
+                description: "Toallitas suaves libres de alcohol y fragancias fuertes, diseñadas para la limpieza delicada de la piel del bebé.",
+                image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=700&q=80",
+                fallbackImage: "https://placehold.co/600x450/F4F7FA/0033A0?text=Kielsa+Bebes",
+                sourceBadge: "Catálogo Web"
+            },
+            {
+                id: 6,
+                name: "Crema Protectora Suave para Bebé",
+                category: "Bebés",
+                price: 165,
+                presentation: "Tubo de 110 g",
+                description: "Fórmula suave de textura ligera para el cuidado e hidratación diaria de la piel infantil.",
+                image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=700&q=80",
+                fallbackImage: "https://placehold.co/600x450/F4F7FA/0033A0?text=Kielsa+Cuidado+Infantil",
+                sourceBadge: "Catálogo Web"
+            },
+            {
+                id: 7,
+                name: "Protector Solar Facial FPS 50+ Toque Seco",
+                category: "Cuidado Personal y Belleza",
+                price: 580,
+                presentation: "Envase de 50 ml",
+                description: "Protección solar facial de amplio espectro con acabado mate de rápida absorción, ideal para uso diario.",
+                image: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=700&q=80",
+                fallbackImage: "https://placehold.co/600x450/F4F7FA/0033A0?text=Kielsa+Proteccion+Solar",
+                sourceBadge: "Catálogo Web"
+            },
+            {
+                id: 8,
+                name: "Gel Limpiador Facial Hidratante",
+                category: "Cuidado Personal y Belleza",
+                price: 340,
+                presentation: "Frasco dispensador de 236 ml",
+                description: "Limpiador facial suave sin jabón apto para todo tipo de piel que ayuda a mantener la hidratación natural.",
+                image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=700&q=80",
+                fallbackImage: "https://placehold.co/600x450/F4F7FA/0033A0?text=Kielsa+Cuidado+Facial",
+                sourceBadge: "Catálogo Web"
+            }
+        ];
+
+        // 2. PREGUNTAS FRECUENTES DEL CHATBOT (ÉTICAS Y ALINEADAS AL PROYECTO ACADÉMICO)
+        const FAQ_DATA = [
+            {
+                q: "¿Cómo busco un producto en el catálogo?",
+                a: "Puedes escribir el nombre o palabra clave en la barra de búsqueda de la sección 'Catálogo' o filtrar directamente por categorías como Medicamentos de Venta Libre, Vitaminas, Bebés o Cuidado Personal."
+            },
+            {
+                q: "¿Los precios mostrados son definitivos?",
+                a: "No. Todos los precios expresados en Lempiras (L.) son referenciales con fines de demostración académica y están sujetos a verificación en puntos de venta."
+            },
+            {
+                q: "¿Cómo funciona la opción de retiro o envío?",
+                a: "En este prototipo puedes armar tu selección de artículos y generar un resumen demostrativo vía WhatsApp para simular la consulta de disponibilidad, retiro en sucursal o envío programado."
+            },
+            {
+                q: "¿Este sitio procesa pagos con tarjeta?",
+                a: "No. Kielsa Online es un prototipo académico ilustrativo; no solicita datos bancarios, tarjetas de crédito ni realiza cobros o transacciones reales."
+            },
+            {
+                q: "¿Qué es este prototipo web?",
+                a: "Es una simulación de experiencia de usuario (UX/UI) desarrollada para la asignatura de Comercio Electrónico (UTH, 2026) con el fin de evaluar facilidad de uso, claridad de información y accesibilidad."
+            }
+        ];
+
+        // 3. ESTADO DE LA APLICACIÓN
+        let state = {
+            category: 'Todos',
+            search: '',
+            sort: 'default',
+            cart: [],
+            currentModalProduct: null,
+            modalQty: 1,
+            isChatOpen: false
+        };
+
+        const STORAGE_KEY = 'kielsa_online_academic_cart_v1';
+        const DEMO_WHATSAPP_NUMBER = '50400000000';
+
+        // Formateador oficial de moneda en Lempiras con separadores de miles
+        function formatLempiras(amount) {
+            return 'L. ' + Number(amount).toLocaleString('es-HN');
+        }
+
+        // Inicialización al cargar el DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCartFromStorage();
+            setupEventListeners();
+            renderProducts();
+            renderCart();
+            renderChatbotFAQs();
+            lucide.createIcons();
+        });
+
+        // Cargar carrito desde localStorage con manejo de errores
+        function loadCartFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) {
+                        state.cart = parsed;
+                    }
+                }
+            } catch (e) {
+                console.warn('No se pudo leer localStorage:', e);
+                state.cart = [];
+            }
+        }
+
+        // Guardar carrito en localStorage
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cart));
+            } catch (e) {
+                console.warn('No se pudo guardar en localStorage:', e);
+            }
+        }
+
+        // Configurar listeners de búsqueda, filtros y ordenamiento
+        function setupEventListeners() {
+            const searchInput = document.getElementById('search-input');
+            const clearSearchBtn = document.getElementById('clear-search-btn');
+            const sortSelect = document.getElementById('sort-select');
+            const categoryBtns = document.querySelectorAll('.category-btn');
+
+            searchInput.addEventListener('input', (e) => {
+                state.search = e.target.value.trim().toLowerCase();
+                clearSearchBtn.classList.toggle('hidden', state.search.length === 0);
+                renderProducts();
+            });
+
+            sortSelect.addEventListener('change', (e) => {
+                state.sort = e.target.value;
+                renderProducts();
+            });
+
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Actualizar estado visual de botones
+                    categoryBtns.forEach(b => {
+                        b.classList.remove('bg-kielsa-blue', 'text-white', 'shadow-sm', 'font-bold');
+                        b.classList.add('bg-slate-100', 'text-slate-600', 'font-semibold');
+                    });
+                    btn.classList.remove('bg-slate-100', 'text-slate-600', 'font-semibold');
+                    btn.classList.add('bg-kielsa-blue', 'text-white', 'shadow-sm', 'font-bold');
+
+                    state.category = btn.getAttribute('data-category');
+                    renderProducts();
+                });
+            });
+
+            // Cerrar modal con tecla Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeProductModal();
+                    toggleCartDrawer(false);
+                }
+            });
+        }
+
+        function clearSearch() {
+            const searchInput = document.getElementById('search-input');
+            searchInput.value = '';
+            state.search = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderProducts();
+        }
+
+        function resetFilters() {
+            clearSearch();
+            state.category = 'Todos';
+            state.sort = 'default';
+            document.getElementById('sort-select').value = 'default';
+            
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            categoryBtns.forEach(b => {
+                if (b.getAttribute('data-category') === 'Todos') {
+                    b.classList.remove('bg-slate-100', 'text-slate-600', 'font-semibold');
+                    b.classList.add('bg-kielsa-blue', 'text-white', 'shadow-sm', 'font-bold');
+                } else {
+                    b.classList.remove('bg-kielsa-blue', 'text-white', 'shadow-sm', 'font-bold');
+                    b.classList.add('bg-slate-100', 'text-slate-600', 'font-semibold');
+                }
+            });
+            renderProducts();
+        }
+
+        // Renderizado del catálogo filtrado y ordenado
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const resultsCount = document.getElementById('results-count');
+
+            // 1. Filtrar
+            let filtered = PRODUCTS.filter(product => {
+                const matchCategory = state.category === 'Todos' || product.category === state.category;
+                const matchSearch = product.name.toLowerCase().includes(state.search) || 
+                                    product.description.toLowerCase().includes(state.search) ||
+                                    product.category.toLowerCase().includes(state.search);
+                return matchCategory && matchSearch;
+            });
+
+            // 2. Ordenar
+            if (state.sort === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (state.sort === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (state.sort === 'name-asc') {
+                filtered.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+            }
+
+            // Actualizar contador
+            resultsCount.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'producto' : 'productos'}`;
+
+            // Mostrar vacío si no hay resultados
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            // Renderizar tarjetas
+            grid.innerHTML = filtered.map(product => `
+                <article class="bg-white rounded-2xl border border-slate-200/90 shadow-soft overflow-hidden flex flex-col justify-between card-hover group">
+                    <div>
+                        <!-- Imagen y Badges -->
+                        <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer" onclick="openProductModal(${product.id})">
+                            <img 
+                                src="${product.image}" 
+                                alt="${product.name}" 
+                                loading="lazy"
+                                onerror="if(this.dataset.fbApplied){this.src='https://placehold.co/600x450/F4F7FA/0033A0?text=Kielsa+Producto';}else{this.dataset.fbApplied='1';this.src='${product.fallbackImage}';}"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            >
+                            <span class="absolute top-3 left-3 bg-emerald-500/95 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow-xs">
+                                Disponible (Simulado)
+                            </span>
+                            <span class="absolute bottom-2.5 right-2.5 bg-slate-900/75 backdrop-blur-xs text-kielsa-yellow text-[10px] font-semibold px-2 py-0.5 rounded-md">
+                                ${product.sourceBadge || 'N/D'}
+                            </span>
+                        </div>
+
+                        <!-- Información -->
+                        <div class="p-5">
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-kielsa-blue bg-blue-50 px-2.5 py-1 rounded-md mb-2">
+                                ${product.category}
+                            </span>
+                            
+                            <h3 onclick="openProductModal(${product.id})" class="font-display font-bold text-base text-slate-900 leading-snug line-clamp-2 min-h-[44px] group-hover:text-kielsa-blue transition-colors cursor-pointer">
+                                ${product.name}
+                            </h3>
+
+                            <div class="mt-3 pt-3 border-t border-slate-100">
+                                <div class="flex items-baseline justify-between">
+                                    <span class="font-display font-extrabold text-xl text-kielsa-blue">
+                                        ${formatLempiras(product.price)}
+                                    </span>
+                                    <span class="text-[11px] font-medium text-slate-400">
+                                        Precio referencial
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="px-5 pb-5 pt-1 flex flex-col gap-2">
+                        <button onclick="addToCart(${product.id}, 1)" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-kielsa-blue hover:bg-kielsa-dark text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition-all active:scale-95 cursor-pointer">
+                            <i data-lucide="plus" class="w-4 h-4 text-kielsa-yellow"></i>
+                            <span>Agregar a Selección</span>
+                        </button>
+                        <button onclick="openProductModal(${product.id})" 
+                            class="w-full inline-flex items-center justify-center gap-1.5 bg-kielsa-light hover:bg-slate-200/80 text-slate-700 font-semibold text-xs py-2 px-4 rounded-xl transition-colors cursor-pointer">
+                            <i data-lucide="eye" class="w-3.5 h-3.5 text-kielsa-blue"></i>
+                            <span>Ver Detalle</span>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // =====================================================================
+        // MODAL DE VISTA DE PRODUCTO
+        // =====================================================================
+        function openProductModal(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            state.currentModalProduct = product;
+            state.modalQty = 1;
+
+            document.getElementById('modal-product-category').textContent = product.category;
+            const imgEl = document.getElementById('modal-product-img');
+            imgEl.dataset.fbApplied = '';
+            imgEl.src = product.image;
+            imgEl.alt = product.name;
+            imgEl.onerror = function() {
+                if (this.dataset.fbApplied) {
+                    this.src = 'https://placehold.co/600x600/F4F7FA/0033A0?text=Kielsa+Online';
+                } else {
+                    this.dataset.fbApplied = '1';
+                    this.src = product.fallbackImage || 'https://placehold.co/600x600/F4F7FA/0033A0?text=Kielsa+Online';
+                }
+            };
+
+            document.getElementById('modal-product-title').textContent = product.name;
+            document.getElementById('modal-product-price').textContent = formatLempiras(product.price);
+            document.getElementById('modal-product-desc').textContent = product.description;
+            document.getElementById('modal-product-presentation').textContent = product.presentation || 'N/D';
+            document.getElementById('modal-qty-value').textContent = '1';
+
+            // Configurar botón agregar desde el modal
+            const addBtn = document.getElementById('modal-add-btn');
+            addBtn.onclick = () => {
+                addToCart(product.id, state.modalQty);
+                closeProductModal();
+            };
+
+            // Configurar enlace directo de consulta WhatsApp demostrativa
+            const waText = encodeURIComponent(`Hola, estoy consultando el prototipo académico Kielsa Online y me gustaría información referencial sobre:\n• ${product.name} (${formatLempiras(product.price)} - Precio referencial).`);
+            document.getElementById('modal-wa-btn').href = `https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${waText}`;
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function updateModalQty(delta) {
+            state.modalQty = Math.max(1, Math.min(99, state.modalQty + delta));
+            document.getElementById('modal-qty-value').textContent = state.modalQty;
+        }
+
+        // =====================================================================
+        // GESTIÓN DE SELECCIÓN / CARRITO (PERSISTENCIA + WHATSAPP URL)
+        // =====================================================================
+        function addToCart(productId, quantity = 1) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingIndex = state.cart.findIndex(item => item.id === productId);
+            if (existingIndex > -1) {
+                state.cart[existingIndex].qty += quantity;
+            } else {
+                state.cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    fallbackImage: product.fallbackImage,
+                    category: product.category,
+                    qty: quantity
+                });
+            }
+
+            saveCartToStorage();
+            renderCart();
+            showToast(`"${product.name}" agregado a tu selección.`);
+        }
+
+        function updateCartItemQty(productId, delta) {
+            const index = state.cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            state.cart[index].qty += delta;
+            if (state.cart[index].qty <= 0) {
+                state.cart.splice(index, 1);
+            }
+
+            saveCartToStorage();
+            renderCart();
+        }
+
+        function removeCartItem(productId) {
+            state.cart = state.cart.filter(item => item.id !== productId);
+            saveCartToStorage();
+            renderCart();
+        }
+
+        function clearCart() {
+            if (state.cart.length === 0) return;
+            state.cart = [];
+            saveCartToStorage();
+            renderCart();
+            showToast('Se ha vaciado tu lista de selección.');
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+            const footer = document.getElementById('cart-footer');
+            const waBtn = document.getElementById('checkout-wa-btn');
+
+            const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalAmount = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+
+            if (state.cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-full bg-blue-50 text-kielsa-blue flex items-center justify-center mb-4">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-slate-800">Tu selección está vacía</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1 max-w-xs">
+                            Explora el catálogo y agrega productos para visualizar tu lista referencial aquí.
+                        </p>
+                        <button onclick="toggleCartDrawer(false); document.getElementById('catalogo').scrollIntoView({behavior:'smooth'});" 
+                            class="mt-5 bg-kielsa-blue text-white text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-kielsa-dark transition-colors cursor-pointer">
+                            Ir al Catálogo
+                        </button>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            subtotalEl.textContent = formatLempiras(totalAmount);
+            totalEl.textContent = formatLempiras(totalAmount);
+
+            container.innerHTML = state.cart.map(item => `
+                <div class="flex gap-3.5 bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs">
+                    <img src="${item.image}" alt="${item.name}" 
+                         onerror="if(this.dataset.fbApplied){this.src='https://placehold.co/120x120/F4F7FA/0033A0?text=Kielsa';}else{this.dataset.fbApplied='1';this.src='${item.fallbackImage || 'https://placehold.co/120x120/F4F7FA/0033A0?text=Kielsa'}';}"
+                         class="w-16 h-16 rounded-xl object-cover bg-slate-100 shrink-0">
+                    
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="font-bold text-xs sm:text-sm text-slate-900 line-clamp-2 leading-snug">${item.name}</h4>
+                            <button onclick="removeCartItem(${item.id})" class="text-slate-400 hover:text-red-500 p-1 transition-colors cursor-pointer" title="Quitar artículo">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        
+                        <p class="text-xs font-bold text-kielsa-blue mt-1">${formatLempiras(item.price)} <span class="font-normal text-slate-400">c/u</span></p>
+                        
+                        <div class="flex items-center justify-between mt-2.5">
+                            <div class="inline-flex items-center border border-slate-200 rounded-lg bg-kielsa-light">
+                                <button onclick="updateCartItemQty(${item.id}, -1)" class="px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200 rounded-l-lg cursor-pointer">-</button>
+                                <span class="px-2.5 py-1 text-xs font-bold text-slate-900">${item.qty}</span>
+                                <button onclick="updateCartItemQty(${item.id}, 1)" class="px-2.5 py-1 text-xs font-bold text-slate-700 hover:bg-slate-200 rounded-r-lg cursor-pointer">+</button>
+                            </div>
+                            <span class="text-xs font-extrabold text-slate-800">
+                                ${formatLempiras(item.price * item.qty)}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Construir mensaje URL-encoded para WhatsApp Demostrativo
+            const itemsListText = state.cart.map(item => 
+                `• ${item.name}\n  Cantidad: ${item.qty} | Precio ref.: ${formatLempiras(item.price)} | Subtotal: ${formatLempiras(item.price * item.qty)}`
+            ).join('\n\n');
+
+            const fullMessage = 
+`Hola 👋
+Realizo esta consulta desde el prototipo académico *Kielsa Online* (Simulación E-Commerce Honduras):
+
+*LISTA DE SELECCIÓN REFERENCIAL:*
+${itemsListText}
+
+*Total Referencial Estimado:* ${formatLempiras(totalAmount)}
+
+_Nota: Consulta generada con fines de demostración académica._`;
+
+            waBtn.href = `https://wa.me/${DEMO_WHATSAPP_NUMBER}?text=${encodeURIComponent(fullMessage)}`;
+            lucide.createIcons();
+        }
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+
+            if (open) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden';
+            } else {
+                backdrop.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // =====================================================================
+        // MENÚ MÓVIL & NOTIFICACIONES TOAST
+        // =====================================================================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-kielsa-dark text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl border border-kielsa-blue flex items-center gap-2.5 animate-slide-up max-w-xs sm:max-w-sm';
+            toast.innerHTML = `
+                <span class="w-2.5 h-2.5 rounded-full bg-kielsa-yellow shrink-0"></span>
+                <span class="line-clamp-2">${message}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2800);
+        }
+
+        // =====================================================================
+        // CHATBOT FLOTANTE DE ORIENTACIÓN
+        // =====================================================================
+        function toggleChatbot(forceOpen = null) {
+            const win = document.getElementById('chatbot-window');
+            state.isChatOpen = forceOpen !== null ? forceOpen : !state.isChatOpen;
+
+            if (state.isChatOpen) {
+                win.classList.remove('hidden');
+                win.classList.add('flex');
+            } else {
+                win.classList.add('hidden');
+                win.classList.remove('flex');
+            }
+        }
+
+        function renderChatbotFAQs() {
+            const container = document.getElementById('faq-buttons-container');
+            container.innerHTML = FAQ_DATA.map((item, idx) => `
+                <button onclick="askFAQ(${idx})" 
+                    class="text-left text-xs font-medium text-kielsa-blue bg-blue-50/80 hover:bg-kielsa-blue hover:text-white px-3 py-2 rounded-xl border border-blue-100 transition-colors cursor-pointer">
+                    ${item.q}
+                </button>
+            `).join('');
+        }
+
+        function askFAQ(index) {
+            const faq = FAQ_DATA[index];
+            if (!faq) return;
+
+            const messagesEl = document.getElementById('chat-messages');
+
+            // Mensaje del usuario
+            const userMsg = document.createElement('div');
+            userMsg.className = 'flex justify-end animate-slide-up';
+            userMsg.innerHTML = `
+                <div class="bg-kielsa-blue text-white rounded-2xl rounded-tr-none px-3.5 py-2.5 max-w-[85%] shadow-xs">
+                    ${faq.q}
+                </div>
+            `;
+            messagesEl.appendChild(userMsg);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+
+            // Respuesta instantánea del asistente
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'flex items-start gap-2.5 animate-slide-up';
+                botMsg.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-kielsa-blue text-kielsa-yellow flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200/80 rounded-2xl rounded-tl-none p-3 text-slate-700 shadow-xs leading-relaxed">
+                        ${faq.a}
+                    </div>
+                `;
+                messagesEl.appendChild(botMsg);
+                lucide.createIcons();
+                messagesEl.scrollTop = messagesEl.scrollHeight;
+            }, 220);
+        }
+    </script>
+</body>
+</html>
